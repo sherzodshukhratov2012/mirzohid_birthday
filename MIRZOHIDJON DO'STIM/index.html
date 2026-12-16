@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirzohid | Luxury Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- OPENING -->
+    <section class="opening" id="opening">
+        <div class="opening-content">
+            <div class="crown">♛</div>
+            <p class="gold-label">A SPECIAL CELEBRATION</p>
+            <h1>MIRZOHID</h1>
+            <div class="gold-line"></div>
+            <p>One day. One legend. One celebration.</p>
+            <button class="gold-btn" onclick="openInvitation()">
+                OPEN INVITATION →
+            </button>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="main hidden" id="main">
+
+        <header>
+            <div class="brand">M <span>♛</span></div>
+            <p class="gold-label">EXCLUSIVE BIRTHDAY INVITATION</p>
+        </header>
+
+        <!-- FORM -->
+        <section class="form-card" id="formCard">
+
+            <h2>Personal Invitation</h2>
+            <p class="muted">Create a special celebration for Mirzohid.</p>
+
+            <form id="birthdayForm">
+
+                <label>Birthday person's name</label>
+                <input id="person" value="Mirzohid" required>
+
+                <label>Guest's name</label>
+                <input id="guest" placeholder="Mehmon ismi">
+
+                <label>Birthday date</label>
+                <input type="date" id="date" required>
+
+                <label>Celebration time</label>
+                <input type="time" id="time" required>
+
+                <label>Location</label>
+                <input id="location" placeholder="Bayram manzili" required>
+
+                <label>Personal message</label>
+                <textarea id="wish" rows="3"
+                placeholder="Samimiy tilak yozing..."></textarea>
+
+                <button class="gold-btn full" type="submit">
+                    CREATE INVITATION ✦
+                </button>
+
+            </form>
+        </section>
+
+        <!-- INVITATION -->
+        <section class="invite hidden" id="invite">
+
+            <div class="crown">♛</div>
+            <p class="gold-label">YOU ARE CORDIALLY INVITED</p>
+
+            <h1 id="showPerson">MIRZOHID</h1>
+
+            <div class="gold-line"></div>
+
+            <h2>Birthday Celebration</h2>
+
+            <p class="description">
+                A special day deserves a special celebration.
+                Join us to make unforgettable memories!
+            </p>
+
+            <!-- COUNTDOWN -->
+            <div class="countdown">
+                <div><strong id="days">00</strong><span>DAYS</span></div>
+                <div><strong id="hours">00</strong><span>HOURS</span></div>
+                <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+                <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+            </div>
+
+            <div class="event-details">
+                <div class="detail">
+                    <span>◈ DATE</span>
+                    <h3 id="showDate"></h3>
+                </div>
+
+                <div class="detail">
+                    <span>◈ TIME</span>
+                    <h3 id="showTime"></h3>
+                </div>
+
+                <div class="detail">
+                    <span>◈ LOCATION</span>
+                    <h3 id="showLocation"></h3>
+                </div>
+            </div>
+
+            <!-- GREETING -->
+            <div class="message">
+                <p class="gold-label">A MESSAGE FOR YOU</p>
+                <h2 id="guestGreeting">Dear Guest</h2>
+                <p id="showWish">
+                    May your life be filled with happiness,
+                    success and unforgettable moments.
+                </p>
+            </div>
+
+            <!-- GIFT -->
+            <section class="gift-section">
+                <p class="gold-label">A LITTLE SURPRISE</p>
+                <h2>Something Special For You</h2>
+
+                <button class="gift" id="giftButton"
+                    onclick="openGift()">
+                    🎁
+                </button>
+
+                <p id="giftMessage" class="hidden">
+                    ⚡ Mirzohid! Seni tabriklayman!
+                    Har doim omad va muvaffaqiyat
+                    sen bilan bo'lsin!
+                </p>
+            </section>
+
+            <!-- PHOTO -->
+            <section class="photo-section">
+                <p class="gold-label">SPECIAL MEMORIES</p>
+                <h2>Memory Gallery</h2>
+
+                <input type="file" id="photoInput" accept="image/*">
+
+                <img id="preview" class="preview hidden"
+                    alt="Birthday memory">
+            </section>
+
+            <!-- RSVP -->
+            <section class="rsvp">
+                <p class="gold-label">YOUR PRESENCE MATTERS</p>
+                <h2>Will you join us?</h2>
+
+                <div class="rsvp-buttons">
+                    <button onclick="confirmAttendance('YES')">
+                        YES, I'LL BE THERE
+                    </button>
+
+                    <button onclick="confirmAttendance('NO')">
+                        SORRY, CAN'T COME
+                    </button>
+                </div>
+
+                <p id="rsvpMessage"></p>
+            </section>
+
+            <!-- ACTIONS -->
+            <div class="actions">
+                <button onclick="playGreeting()">🔊 VOICE</button>
+                <button onclick="shareInvitation()">↗ SHARE</button>
+                <button onclick="window.print()">PRINT</button>
+                <button onclick="location.reload()">RESTART</button>
+            </div>
+
+            <footer>
+                <div class="gold-line"></div>
+                <p>MADE WITH HONOR FOR MIRZOHID</p>
+                <p class="copyright">© 2026 • LUXURY EXPERIENCE</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

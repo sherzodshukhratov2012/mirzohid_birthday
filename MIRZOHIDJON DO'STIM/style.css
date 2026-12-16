@@ -1,0 +1,489 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --gold: #d6b46a;
+    --light-gold: #f7e4a9;
+    --black: #080808;
+    --card: #141414;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.gold-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.muted {
+    color: #999;
+    font-size: 13px;
+    margin: 10px 0 25px;
+}
+
+/* GOLD PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    color: var(--gold);
+    animation: sparkle 5s infinite ease-in-out;
+    opacity: 0;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(.5);
+    }
+    50% {
+        opacity: .8;
+        transform: translateY(-70px) scale(1.2);
+    }
+}
+
+/* OPENING */
+
+.opening {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at center, #302513 0%, #111 45%, #050505 100%);
+}
+
+.opening-content {
+    animation: reveal 1.5s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.crown {
+    color: var(--gold);
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.opening h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(40px, 9vw, 85px);
+    letter-spacing: 12px;
+    color: var(--light-gold);
+    margin: 20px 0;
+    text-shadow: 0 0 30px #d6b46a55;
+}
+
+.opening-content > p:not(.gold-label) {
+    color: #aaa;
+    margin: 25px 0;
+    letter-spacing: 2px;
+}
+
+.gold-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+}
+
+/* BUTTON */
+
+.gold-btn {
+    background: linear-gradient(120deg, #a77b32, #f3d98c, #a77b32);
+    color: #17120a;
+    padding: 15px 28px;
+    border: 1px solid var(--light-gold);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #d6b46a66;
+}
+
+.full {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* MAIN */
+
+.main {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.brand span {
+    font-size: 18px;
+}
+
+/* FORM */
+
+.form-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #8c713b;
+    background: linear-gradient(145deg, #1c1c1c, #0c0c0c);
+    box-shadow: 0 15px 50px #000;
+}
+
+.form-card h2,
+.invite h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--light-gold);
+    font-weight: 500;
+}
+
+label {
+    display: block;
+    color: var(--gold);
+    margin: 17px 0 8px;
+    font-size: 13px;
+}
+
+input, textarea {
+    width: 100%;
+    background: #090909;
+    border: 1px solid #54452c;
+    color: white;
+    padding: 13px;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+input[type="file"] {
+    margin: 15px 0;
+}
+
+/* INVITATION */
+
+.invite {
+    text-align: center;
+    padding: 40px 30px;
+    background:
+        radial-gradient(ellipse at top, #292014, #111 60%);
+    border: 2px solid #92733c;
+    box-shadow: 0 0 50px #b58c3940;
+    animation: reveal 1.2s ease;
+}
+
+.invite > h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 8vw, 65px);
+    letter-spacing: 8px;
+    color: var(--light-gold);
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.description {
+    color: #aaa;
+    line-height: 1.9;
+    max-width: 500px;
+    margin: 20px auto 35px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.countdown div {
+    padding: 20px 5px;
+    border: 1px solid #8b6e3c;
+    background: #18140e;
+}
+
+.countdown strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    color: var(--light-gold);
+    font-size: 30px;
+}
+
+.countdown span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* DETAILS */
+
+.event-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.detail {
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 20px 8px;
+}
+
+.detail span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.detail h3 {
+    margin-top: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* MESSAGE */
+
+.message {
+    background: #17130e;
+    border: 1px solid #66502d;
+    padding: 30px 20px;
+    margin: 30px 0;
+    line-height: 1.9;
+}
+
+.message h2 {
+    margin: 15px 0;
+}
+
+.message p:last-child {
+    color: #c4c4c4;
+}
+
+/* GIFT */
+
+.gift-section {
+    margin: 40px 0;
+    padding: 30px 15px;
+    border: 1px dashed #a78b51;
+}
+
+.gift-section h2 {
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.gift {
+    border: none;
+    background: transparent;
+    font-size: 75px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+#giftMessage {
+    margin-top: 20px;
+    color: var(--light-gold);
+    line-height: 1.8;
+    animation: reveal .8s ease;
+}
+
+/* PHOTO */
+
+.photo-section {
+    margin: 40px 0;
+}
+
+.preview {
+    display: block;
+    max-width: 100%;
+    max-height: 400px;
+    margin: 20px auto;
+    border: 3px solid var(--gold);
+    object-fit: contain;
+}
+
+/* RSVP */
+
+.rsvp {
+    border-top: 1px solid #755c32;
+    padding: 35px 0;
+}
+
+.rsvp h2 {
+    margin: 15px 0 25px;
+}
+
+.rsvp-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.rsvp-buttons button,
+.actions button {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--light-gold);
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.rsvp-buttons button:hover,
+.actions button:hover {
+    background: var(--gold);
+    color: black;
+}
+
+#rsvpMessage {
+    margin-top: 20px;
+    color: var(--light-gold);
+}
+
+/* ACTIONS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+footer {
+    margin-top: 45px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.copyright {
+    color: #777;
+    font-size: 9px;
+    margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    .opening h1 {
+        letter-spacing: 5px;
+    }
+
+    .invite {
+        padding: 30px 15px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .countdown strong {
+        font-size: 22px;
+    }
+
+    .countdown span {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .event-details {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .particles, .opening, header, .form-card,
+    .gift-section, .photo-section, .rsvp,
+    .actions, footer {
+        display: none !important;
+    }
+
+    .main, .invite {
+        display: block !important;
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+
+    .invite h1, .invite h2, .detail h3,
+    .description, .message p {
+        color: black !important;
+    }
+}
+
